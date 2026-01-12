@@ -1,0 +1,229 @@
+package com.example.artwallsapp;
+
+import android.app.AlertDialog;
+import android.app.WallpaperManager;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.transition.Transition;
+import com.example.artwallsapp.models.WallpaperModel;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+
+import java.io.IOException;
+
+public class DetailActivity extends AppCompatActivity {
+
+    ImageView imgDetail;
+    TextView tvTitle, tvDesc;
+    Button btnAction;
+    ImageButton btnBack, btnFav, btnShare;
+
+    String imageUrl = "";
+    String title = "";
+    String type = "";
+    Bitmap bitmapToSet;
+    boolean isFavorite = false;
+    WallpaperModel currentModel;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_detail);
+
+        // Inisialisasi View
+        imgDetail = findViewById(R.id.img_detail);
+        tvTitle = findViewById(R.id.tv_detail_title);
+        tvDesc = findViewById(R.id.tv_description);
+        btnAction = findViewById(R.id.btn_use);
+        btnBack = findViewById(R.id.btn_back);
+        btnFav = findViewById(R.id.btn_fav_detail);
+        btnShare = findViewById(R.id.btn_share);
+
+        // Ambil Intent
+        Intent intent = getIntent();
+        if (intent == null) {
+            finish();
+            return;
+        }
+
+        Uri dataLink = intent.getData();
+
+        if (dataLink != null) {
+            // DIBUKA DARI LINK SHARE (CONTOH: artwalls://share?id=01)
+            String idTarget = dataLink.getQueryParameter("id");
+            if (idTarget != null) loadDataFromFirebase(idTarget);
+        } else {
+            // DIBUKA DARI APLIKASI
+            if (intent.hasExtra("data_wall")) {
+                currentModel = (WallpaperModel) intent.getSerializableExtra("data_wall");
+            }
+
+            if (currentModel != null) {
+                setupTampilan(currentModel);
+            } else {
+                // Jangan tampilkan toast error jika baru buka pertama kali (optional)
+            }
+        }
+
+        // Logic Tombol Share
+        if (btnShare != null) {
+            btnShare.setOnClickListener(v -> {
+                if (currentModel != null && currentModel.getKey() != null) {
+
+                    // Link HTTPS supaya berwarna biru di WA
+                    String deepLink = "https://artwalls.app/share?id=" + currentModel.getKey();
+
+                    String pesan = "Cek wallpaper keren ini: " + currentModel.getTitle() + "\n" + deepLink;
+
+                    Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                    shareIntent.setType("text/plain");
+                    shareIntent.putExtra(Intent.EXTRA_TEXT, pesan);
+                    startActivity(Intent.createChooser(shareIntent, "Bagikan..."));
+                } else {
+                    Toast.makeText(this, "Link belum siap", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+        // Logic Back
+        if (btnBack != null) {
+            btnBack.setOnClickListener(v -> finish());
+        }
+    }
+
+    private void setupTampilan(WallpaperModel model) {
+        this.currentModel = model;
+
+        // Cek Null Safety
+        this.imageUrl = (model.getLinkUrl() != null) ? model.getLinkUrl() : "";
+        this.title = (model.getTitle() != null) ? model.getTitle() : "Unknown";
+        String category = (model.getCategory() != null) ? model.getCategory() : "General";
+
+        // Ambil Type (Wall/Icon)
+        if (getIntent().hasExtra("TYPE")) {
+            this.type = getIntent().getStringExtra("TYPE");
+        } else {
+            this.type = "wall";
+        }
+
+        tvTitle.setText(title);
+
+        String deskripsi = "Kategori: " + category + "\n\n" +
+                "Nikmati wallpaper '" + title + "' berkualitas tinggi ini.";
+        tvDesc.setText(deskripsi);
+
+        setupActionButton();
+        setupFavoriteButton();
+
+        if (!imageUrl.isEmpty()) {
+            Glide.with(this).asBitmap().load(imageUrl).into(new CustomTarget<Bitmap>() {
+                @Override
+                public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                    imgDetail.setImageBitmap(resource);
+                    bitmapToSet = resource;
+                }
+                @Override
+                public void onLoadCleared(@Nullable Drawable placeholder) {}
+            });
+        }
+    }
+
+    private void setupActionButton() {
+        if ("icon".equals(type)) {
+            btnAction.setText("COMING SOON");
+            btnAction.setBackgroundColor(Color.GRAY);
+            btnAction.setOnClickListener(v ->
+                    Toast.makeText(this, "Fitur ini sedang dikembangkan!", Toast.LENGTH_SHORT).show()
+            );
+        } else {
+            btnAction.setText("SET WALLPAPER");
+            btnAction.setBackgroundColor(Color.BLACK);
+            btnAction.setOnClickListener(v -> {
+                if (bitmapToSet != null) showSetWallpaperDialog();
+                else Toast.makeText(this, "Tunggu gambar selesai dimuat...", Toast.LENGTH_SHORT).show();
+            });
+        }
+    }
+
+    private void setupFavoriteButton() {
+        if (imageUrl == null || imageUrl.isEmpty()) return;
+
+        try {
+            if (FavDB.isFav(this, imageUrl)) {
+                isFavorite = true;
+                btnFav.setColorFilter(Color.RED);
+            } else {
+                isFavorite = false;
+                btnFav.setColorFilter(Color.WHITE);
+            }
+
+            btnFav.setOnClickListener(v -> {
+                if (isFavorite) {
+                    FavDB.removeFav(this, imageUrl);
+                    btnFav.setColorFilter(Color.WHITE);
+                    isFavorite = false;
+                } else {
+                    FavDB.addFav(this, currentModel);
+                    btnFav.setColorFilter(Color.RED);
+                    isFavorite = true;
+                }
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void loadDataFromFirebase(String keyId) {
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference("Wallpapers").child(keyId);
+        ref.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    WallpaperModel model = snapshot.getValue(WallpaperModel.class);
+                    if (model != null) {
+                        model.setKey(snapshot.getKey());
+                        getIntent().putExtra("TYPE", "wall");
+                        setupTampilan(model);
+                    }
+                }
+            }
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {}
+        });
+    }
+
+    private void showSetWallpaperDialog() {
+        String[] options = {"Home Screen", "Lock Screen", "Home & Lock Screen"};
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Set Wallpaper As");
+        builder.setItems(options, (dialog, which) -> {
+            WallpaperManager wm = WallpaperManager.getInstance(getApplicationContext());
+            try {
+                if (which == 0) wm.setBitmap(bitmapToSet, null, true, WallpaperManager.FLAG_SYSTEM);
+                else if (which == 1) wm.setBitmap(bitmapToSet, null, true, WallpaperManager.FLAG_LOCK);
+                else wm.setBitmap(bitmapToSet);
+                Toast.makeText(this, "Berhasil Terpasang!", Toast.LENGTH_SHORT).show();
+            } catch (IOException e) { e.printStackTrace(); }
+        });
+        builder.show();
+    }
+}
