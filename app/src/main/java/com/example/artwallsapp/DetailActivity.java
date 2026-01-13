@@ -1,6 +1,5 @@
 package com.example.artwallsapp;
 
-import android.app.AlertDialog;
 import android.app.WallpaperManager;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -18,11 +17,13 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat; // PENTING: Untuk ambil warna pintar
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.example.artwallsapp.models.WallpaperModel;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder; // PENTING: Dialog agar support Dark Mode
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -69,7 +70,7 @@ public class DetailActivity extends AppCompatActivity {
         Uri dataLink = intent.getData();
 
         if (dataLink != null) {
-            // DIBUKA DARI LINK SHARE (CONTOH: artwalls://share?id=01)
+            // DIBUKA DARI LINK SHARE
             String idTarget = dataLink.getQueryParameter("id");
             if (idTarget != null) loadDataFromFirebase(idTarget);
         } else {
@@ -80,8 +81,6 @@ public class DetailActivity extends AppCompatActivity {
 
             if (currentModel != null) {
                 setupTampilan(currentModel);
-            } else {
-                // Jangan tampilkan toast error jika baru buka pertama kali (optional)
             }
         }
 
@@ -89,10 +88,7 @@ public class DetailActivity extends AppCompatActivity {
         if (btnShare != null) {
             btnShare.setOnClickListener(v -> {
                 if (currentModel != null && currentModel.getKey() != null) {
-
-                    // Link HTTPS supaya berwarna biru di WA
                     String deepLink = "https://artwalls.app/share?id=" + currentModel.getKey();
-
                     String pesan = "Cek wallpaper keren ini: " + currentModel.getTitle() + "\n" + deepLink;
 
                     Intent shareIntent = new Intent(Intent.ACTION_SEND);
@@ -104,6 +100,7 @@ public class DetailActivity extends AppCompatActivity {
                 }
             });
         }
+
         // Logic Back
         if (btnBack != null) {
             btnBack.setOnClickListener(v -> finish());
@@ -118,7 +115,6 @@ public class DetailActivity extends AppCompatActivity {
         this.title = (model.getTitle() != null) ? model.getTitle() : "Unknown";
         String category = (model.getCategory() != null) ? model.getCategory() : "General";
 
-        // Ambil Type (Wall/Icon)
         if (getIntent().hasExtra("TYPE")) {
             this.type = getIntent().getStringExtra("TYPE");
         } else {
@@ -147,16 +143,23 @@ public class DetailActivity extends AppCompatActivity {
         }
     }
 
+    // --- PERBAIKAN DI SINI (AGAR TOMBOL TIDAK KOTAK) ---
     private void setupActionButton() {
         if ("icon".equals(type)) {
             btnAction.setText("COMING SOON");
-            btnAction.setBackgroundColor(Color.GRAY);
+            // HAPUS setBackgroundColor(Color.GRAY)
+            // Ganti dengan setEnabled(false) -> Otomatis jadi abu-abu dan tidak bisa diklik
+            btnAction.setEnabled(false);
+            btnAction.setAlpha(0.5f); // Setengah transparan
+
             btnAction.setOnClickListener(v ->
                     Toast.makeText(this, "Fitur ini sedang dikembangkan!", Toast.LENGTH_SHORT).show()
             );
         } else {
             btnAction.setText("SET WALLPAPER");
-            btnAction.setBackgroundColor(Color.BLACK);
+            // HAPUS setBackgroundColor(Color.BLACK)
+            // Biarkan XML yang mengatur warna dan bentuknya
+
             btnAction.setOnClickListener(v -> {
                 if (bitmapToSet != null) showSetWallpaperDialog();
                 else Toast.makeText(this, "Tunggu gambar selesai dimuat...", Toast.LENGTH_SHORT).show();
@@ -164,8 +167,13 @@ public class DetailActivity extends AppCompatActivity {
         }
     }
 
+    // --- PERBAIKAN LOGIKA FAVORITE (Agar ikon terlihat di Dark Mode) ---
     private void setupFavoriteButton() {
         if (imageUrl == null || imageUrl.isEmpty()) return;
+
+        // AMBIL WARNA DARI XML (btn_content)
+        // Hitam saat LightMode, Putih saat DarkMode
+        int defaultColor = ContextCompat.getColor(this, R.color.btn_content);
 
         try {
             if (FavDB.isFav(this, imageUrl)) {
@@ -173,13 +181,14 @@ public class DetailActivity extends AppCompatActivity {
                 btnFav.setColorFilter(Color.RED);
             } else {
                 isFavorite = false;
-                btnFav.setColorFilter(Color.WHITE);
+                // Gunakan defaultColor, JANGAN Color.WHITE
+                btnFav.setColorFilter(defaultColor);
             }
 
             btnFav.setOnClickListener(v -> {
                 if (isFavorite) {
                     FavDB.removeFav(this, imageUrl);
-                    btnFav.setColorFilter(Color.WHITE);
+                    btnFav.setColorFilter(defaultColor); // Balik ke warna tema
                     isFavorite = false;
                 } else {
                     FavDB.addFav(this, currentModel);
@@ -211,9 +220,12 @@ public class DetailActivity extends AppCompatActivity {
         });
     }
 
+    // --- PERBAIKAN DIALOG (AGAR GELAP SAAT DARK MODE) ---
     private void showSetWallpaperDialog() {
         String[] options = {"Home Screen", "Lock Screen", "Home & Lock Screen"};
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+
+        // Ganti AlertDialog jadi MaterialAlertDialogBuilder
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
         builder.setTitle("Set Wallpaper As");
         builder.setItems(options, (dialog, which) -> {
             WallpaperManager wm = WallpaperManager.getInstance(getApplicationContext());

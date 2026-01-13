@@ -16,11 +16,11 @@ public class HomeFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_home, container, false);
 
-        // 1. Kenalkan Icon Search dari Layout
+        // Icon Search
         ImageView btnSearchWallpaper = view.findViewById(R.id.btn_search_wallpaper);
         ImageView btnSearchIcons = view.findViewById(R.id.btn_search_icons);
 
-        // 2. Beri aksi saat diklik (Buka SearchFragment)
+        // aksi saat diklik
         btnSearchWallpaper.setOnClickListener(v -> openSearchPage());
         btnSearchIcons.setOnClickListener(v -> openSearchPage());
 
@@ -32,8 +32,6 @@ public class HomeFragment extends Fragment {
         SearchFragment searchFragment = new SearchFragment();
         FragmentTransaction transaction = getParentFragmentManager().beginTransaction();
 
-        // R.id.fragment_container adalah ID dari FrameLayout di MainActivity kamu
-        // Ganti 'fragment_container' sesuai ID layout utama aplikasimu
         transaction.replace(R.id.fragment_container, searchFragment);
         transaction.addToBackStack(null); // Agar bisa di-back
         transaction.commit();

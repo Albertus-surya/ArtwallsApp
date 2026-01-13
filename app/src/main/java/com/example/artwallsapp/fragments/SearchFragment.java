@@ -94,7 +94,7 @@ public class SearchFragment extends Fragment {
         });
     }
 
-    // --- FUNGSI FILTER ANTI CRASH ---
+    // --- FUNGSI FILTER ---
     private void filter(String text) {
         filterList.clear();
 
@@ -106,11 +106,11 @@ public class SearchFragment extends Fragment {
         } else {
             String query = text.toLowerCase();
             for (WallpaperModel item : allList) {
-                // AMBIL STRING DENGAN AMAN (Kalo null dianggap string kosong "")
+                // AMBIL STRING DENGAN AMAN
                 String title = item.getTitle() != null ? item.getTitle().toLowerCase() : "";
                 String category = item.getCategory() != null ? item.getCategory().toLowerCase() : "";
 
-                // Cek apakah Judul ATAU Kategori cocok
+                // Cek Judul ATAU Kategori cocok
                 if (title.contains(query) || category.contains(query)) {
                     filterList.add(item);
                 }

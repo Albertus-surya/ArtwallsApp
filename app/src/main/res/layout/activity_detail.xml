@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="@color/main_bg">
 
     <ImageButton
         android:id="@+id/btn_back"
@@ -12,6 +12,7 @@
         android:layout_margin="16dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:src="@android:drawable/ic_menu_close_clear_cancel"
+        android:tint="@color/icon_tint"
         android:contentDescription="Back" />
 
     <androidx.cardview.widget.CardView
@@ -21,6 +22,7 @@
         android:layout_above="@id/layout_info"
         android:layout_margin="24dp"
         app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="@color/card_bg"
         app:cardElevation="8dp">
 
         <ImageView
@@ -36,7 +38,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="#F5F5F5"
+        android:background="@color/card_bg"
         android:orientation="vertical"
         android:padding="24dp">
 
@@ -45,7 +47,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Wallpaper Name"
-            android:textColor="#000000"
+            android:textColor="@color/main_text"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -55,7 +57,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-            android:textColor="#666666"
+            android:textColor="@color/main_text"
+            android:alpha="0.7"
             android:textSize="14sp" />
 
         <LinearLayout
@@ -65,15 +68,17 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btn_use"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#000000"
+                android:background="@drawable/bg_rounded_button"
+                android:backgroundTint="@color/btn_bg"
                 android:text="Use"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/btn_content"
                 android:paddingStart="32dp"
-                android:paddingEnd="32dp" />
+                android:paddingEnd="32dp"
+                android:stateListAnimator="@null" />
 
             <Space
                 android:layout_width="16dp"
@@ -84,9 +89,9 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="@drawable/bg_circle_black"
-                android:backgroundTint="#000000"
+                android:backgroundTint="@color/btn_bg"
                 android:src="@android:drawable/btn_star"
-                app:tint="#FFFFFF" />
+                app:tint="@color/btn_content" />
 
             <Space
                 android:layout_width="16dp"
@@ -97,9 +102,9 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="@drawable/bg_circle_black"
-                android:backgroundTint="#000000"
+                android:backgroundTint="@color/btn_bg"
                 android:src="@android:drawable/ic_menu_share"
-                app:tint="#FFFFFF" />
+                app:tint="@color/btn_content" />
 
         </LinearLayout>
     </LinearLayout>

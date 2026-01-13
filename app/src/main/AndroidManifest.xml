@@ -39,6 +39,8 @@
 
         <activity android:name=".AboutActivity" />
 
+        <activity android:name=".SettingsActivity" />
+
         <activity
             android:name=".DetailActivity"
             android:parentActivityName=".MainActivity"

@@ -12,8 +12,8 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.artwallsapp.AboutActivity;
 import com.example.artwallsapp.R;
+import com.example.artwallsapp.SettingsActivity; // <--- UBAH INI (Import Settings)
 import com.example.artwallsapp.adapters.WallAdapter;
 import com.example.artwallsapp.models.WallpaperModel;
 
@@ -49,11 +49,12 @@ public class WallpaperFragment extends Fragment {
                     .addToBackStack(null).commit();
         });
 
-        // SETTINGS
+        // SETTINGS (YANG DIPERBAIKI)
         ImageView btnSettings = view.findViewById(R.id.btn_settings_wallpaper);
         if (btnSettings != null) {
             btnSettings.setOnClickListener(v -> {
-                Intent intent = new Intent(getContext(), AboutActivity.class);
+                // Arahkan ke SettingsActivity, BUKAN AboutActivity
+                Intent intent = new Intent(getContext(), SettingsActivity.class);
                 startActivity(intent);
             });
         }
@@ -89,7 +90,7 @@ public class WallpaperFragment extends Fragment {
                 for (DataSnapshot data : snapshot.getChildren()) {
                     WallpaperModel model = data.getValue(WallpaperModel.class);
                     if (model != null) {
-                        model.setKey(data.getKey()); // PENTING BUAT SHARE
+                        model.setKey(data.getKey());
                         originalList.add(model);
                         displayList.add(model);
                     }
@@ -103,27 +104,20 @@ public class WallpaperFragment extends Fragment {
         return view;
     }
 
-    // --- FUNGSI FILTER YANG SUDAH DIPERBAIKI ---
     private void filterData(String category) {
         displayList.clear();
-
-        // Cek jika originalList belum siap
         if (originalList == null) return;
 
         if (category.equals("All")) {
             displayList.addAll(originalList);
         } else {
             for (WallpaperModel item : originalList) {
-                // AMBIL KATEGORI DENGAN AMAN
                 String cat = item.getCategory();
-
-                // CEK: Kalau tidak null, baru diproses
                 if (cat != null && cat.toLowerCase().contains(category.toLowerCase())) {
                     displayList.add(item);
                 }
             }
         }
-
         if (adapter != null) adapter.notifyDataSetChanged();
     }
 }

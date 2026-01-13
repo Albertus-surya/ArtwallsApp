@@ -1,18 +1,30 @@
 package com.example.artwallsapp;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
 public class SplashActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // --- LOGIKA TEMA (Ditaruh disini agar konsisten sejak awal) ---
+        SharedPreferences sharedPreferences = getSharedPreferences("AppSettings", MODE_PRIVATE);
+        boolean isDark = sharedPreferences.getBoolean("isDarkMode", false);
+
+        if (isDark) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        } else {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+        }
+        // -------------------------------------------------------------
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
-        // Tahan layar selama 2000 milidetik (2 detik), lalu pindah ke MainActivity
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -20,9 +32,8 @@ public class SplashActivity extends AppCompatActivity {
                 Intent intent = new Intent(SplashActivity.this, MainActivity.class);
                 startActivity(intent);
 
-                // Hapus SplashActivity agar tidak bisa di-back
                 finish();
             }
-        }, 2000); // Angka 2000 artinya 2 detik
+        }, 2000); // 2 detik
     }
 }

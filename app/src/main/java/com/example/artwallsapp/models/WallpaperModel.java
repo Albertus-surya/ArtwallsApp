@@ -8,9 +8,6 @@ public class WallpaperModel implements Serializable {
 
     String title, category, key;
 
-    // 2. TAMBAHKAN DUA ANNOTATION INI
-    // @PropertyName -> Untuk Firebase (Internet)
-    // @SerializedName -> Untuk FavDB/GSON (Simpan di HP)
     @PropertyName("image")
     @SerializedName("image")
     String linkUrl;

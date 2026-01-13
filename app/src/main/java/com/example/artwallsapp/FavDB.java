@@ -33,7 +33,6 @@ public class FavDB {
 
         // Cek agar tidak duplikat
         for (WallpaperModel m : list) {
-            // PERBAIKAN: Gunakan getLinkUrl() bukan getImage()
             if (m.getLinkUrl().equals(model.getLinkUrl())) {
                 return;
             }
@@ -47,7 +46,6 @@ public class FavDB {
         ArrayList<WallpaperModel> list = getFavList(context);
 
         for (int i = 0; i < list.size(); i++) {
-            // PERBAIKAN: Gunakan getLinkUrl()
             if (list.get(i).getLinkUrl().equals(imageUrl)) {
                 list.remove(i);
                 break;
@@ -59,7 +57,6 @@ public class FavDB {
     public static boolean isFav(Context context, String imageUrl) {
         ArrayList<WallpaperModel> list = getFavList(context);
         for (WallpaperModel m : list) {
-            // PERBAIKAN: Gunakan getLinkUrl()
             if (m.getLinkUrl().equals(imageUrl)) {
                 return true;
             }

@@ -1,6 +1,6 @@
 package com.example.artwallsapp.fragments;
 
-import android.content.Intent; // PENTING: Import ini
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,8 +13,8 @@ import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.artwallsapp.AboutActivity; // Pastikan AboutActivity sudah dibuat
 import com.example.artwallsapp.R;
+import com.example.artwallsapp.SettingsActivity; // <--- UBAH INI (Import Settings)
 import com.example.artwallsapp.adapters.WallAdapter;
 import com.example.artwallsapp.models.WallpaperModel;
 
@@ -29,10 +29,8 @@ public class IconsFragment extends Fragment {
 
     RecyclerView recyclerView;
     WallAdapter adapter;
-
     ArrayList<WallpaperModel> displayList;
     ArrayList<WallpaperModel> originalList;
-
     DatabaseReference databaseReference;
 
     @Override
@@ -54,11 +52,11 @@ public class IconsFragment extends Fragment {
             transaction.commit();
         });
 
-        // === 2. SETUP TOMBOL SETTINGS (BARU) ===
-        // Pastikan di XML sudah ada android:id="@+id/btn_settings_icons"
+        // === 2. SETUP TOMBOL SETTINGS (DIPERBAIKI) ===
         ImageView btnSettings = view.findViewById(R.id.btn_settings_icons);
         btnSettings.setOnClickListener(v -> {
-            Intent intent = new Intent(getContext(), AboutActivity.class);
+            // Arahkan ke SettingsActivity
+            Intent intent = new Intent(getContext(), SettingsActivity.class);
             startActivity(intent);
         });
         // =======================================

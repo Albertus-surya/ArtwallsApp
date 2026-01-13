@@ -57,8 +57,6 @@ public class FavoritesFragment extends Fragment {
                 tvEmpty.setVisibility(View.GONE);
                 recyclerView.setVisibility(View.VISIBLE);
 
-                // --- PERBAIKAN DISINI ---
-                // Tambahkan parameter "wall" agar tombol di Detail jadi "SET WALLPAPER"
                 adapter = new WallAdapter(getContext(), favList, "wall");
 
                 recyclerView.setAdapter(adapter);

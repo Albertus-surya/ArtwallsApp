@@ -21,7 +21,7 @@ public class WallAdapter extends RecyclerView.Adapter<WallAdapter.ViewHolder> {
 
     Context context;
     ArrayList<WallpaperModel> list;
-    String type; // "wall" atau "icon"
+    String type;
 
     public WallAdapter(Context context, ArrayList<WallpaperModel> list, String type) {
         this.context = context;
@@ -43,8 +43,6 @@ public class WallAdapter extends RecyclerView.Adapter<WallAdapter.ViewHolder> {
         // Load Gambar
         Glide.with(context).load(model.getLinkUrl()).into(holder.imageView);
 
-        // (Opsional) Load Judul & Kategori ke TextView di item_wallpaper
-        // Karena di XML kamu ada TextView title dan category, kita isi sekalian biar bagus
         if (holder.tvTitle != null) holder.tvTitle.setText(model.getTitle());
         if (holder.tvCategory != null) holder.tvCategory.setText(model.getCategory());
 
@@ -65,15 +63,14 @@ public class WallAdapter extends RecyclerView.Adapter<WallAdapter.ViewHolder> {
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView imageView;
-        TextView tvTitle, tvCategory; // Tambahan
+        TextView tvTitle, tvCategory;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            // PERBAIKAN UTAMA: ID diganti jadi img_wallpaper sesuai XML kamu
             imageView = itemView.findViewById(R.id.img_wallpaper);
 
-            // Inisialisasi textview juga (sesuai XML kamu)
+            // Inisialisasi textview
             tvTitle = itemView.findViewById(R.id.tv_title);
             tvCategory = itemView.findViewById(R.id.tv_category);
         }

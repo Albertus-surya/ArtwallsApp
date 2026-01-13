@@ -14,14 +14,14 @@ public class AboutActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_about);
 
-        // 1. Tombol Back
+        //  Tombol Back
         ImageView btnBack = findViewById(R.id.btn_back_about);
         btnBack.setOnClickListener(v -> {
             // Menutup activity ini dan kembali ke halaman sebelumnya
             finish();
         });
 
-        // 2. Klik Link GitHub (Opsional: Membuka browser)
+        // Klik Link GitHub
         TextView tvGithub = findViewById(R.id.tv_github_link);
         tvGithub.setOnClickListener(v -> {
             String url = "https://github.com/Albertus-surya";
