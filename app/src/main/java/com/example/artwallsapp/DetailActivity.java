@@ -143,12 +143,9 @@ public class DetailActivity extends AppCompatActivity {
         }
     }
 
-    // --- PERBAIKAN DI SINI (AGAR TOMBOL TIDAK KOTAK) ---
     private void setupActionButton() {
         if ("icon".equals(type)) {
             btnAction.setText("COMING SOON");
-            // HAPUS setBackgroundColor(Color.GRAY)
-            // Ganti dengan setEnabled(false) -> Otomatis jadi abu-abu dan tidak bisa diklik
             btnAction.setEnabled(false);
             btnAction.setAlpha(0.5f); // Setengah transparan
 
@@ -157,8 +154,6 @@ public class DetailActivity extends AppCompatActivity {
             );
         } else {
             btnAction.setText("SET WALLPAPER");
-            // HAPUS setBackgroundColor(Color.BLACK)
-            // Biarkan XML yang mengatur warna dan bentuknya
 
             btnAction.setOnClickListener(v -> {
                 if (bitmapToSet != null) showSetWallpaperDialog();
@@ -167,11 +162,10 @@ public class DetailActivity extends AppCompatActivity {
         }
     }
 
-    // --- PERBAIKAN LOGIKA FAVORITE (Agar ikon terlihat di Dark Mode) ---
     private void setupFavoriteButton() {
         if (imageUrl == null || imageUrl.isEmpty()) return;
 
-        // AMBIL WARNA DARI XML (btn_content)
+        // AMBIL WARNA DARI XML
         // Hitam saat LightMode, Putih saat DarkMode
         int defaultColor = ContextCompat.getColor(this, R.color.btn_content);
 
@@ -220,11 +214,9 @@ public class DetailActivity extends AppCompatActivity {
         });
     }
 
-    // --- PERBAIKAN DIALOG (AGAR GELAP SAAT DARK MODE) ---
     private void showSetWallpaperDialog() {
         String[] options = {"Home Screen", "Lock Screen", "Home & Lock Screen"};
 
-        // Ganti AlertDialog jadi MaterialAlertDialogBuilder
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
         builder.setTitle("Set Wallpaper As");
         builder.setItems(options, (dialog, which) -> {

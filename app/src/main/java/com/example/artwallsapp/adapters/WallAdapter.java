@@ -48,7 +48,7 @@ public class WallAdapter extends RecyclerView.Adapter<WallAdapter.ViewHolder> {
 
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(context, DetailActivity.class);
-            // KIRIM DATA UTUH (Serializable)
+            // KIRIM DATA UTUH
             intent.putExtra("data_wall", model);
             // Kirim Tipe
             intent.putExtra("TYPE", type);

@@ -103,7 +103,9 @@
                 android:layout_height="48dp"
                 android:background="@drawable/bg_circle_black"
                 android:backgroundTint="@color/btn_bg"
-                android:src="@android:drawable/ic_menu_share"
+                android:src="@drawable/ic_share"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
                 app:tint="@color/btn_content" />
 
         </LinearLayout>

@@ -106,7 +106,7 @@ public class SearchFragment extends Fragment {
         } else {
             String query = text.toLowerCase();
             for (WallpaperModel item : allList) {
-                // AMBIL STRING DENGAN AMAN
+                // AMBIL STRING
                 String title = item.getTitle() != null ? item.getTitle().toLowerCase() : "";
                 String category = item.getCategory() != null ? item.getCategory().toLowerCase() : "";
 

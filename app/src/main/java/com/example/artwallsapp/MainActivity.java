@@ -19,8 +19,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // --- 1. CEK INTERNET (BARU) ---
-        // Kode ini akan jalan pertama kali saat aplikasi dibuka
+        // ---  CEK INTERNET  ---
         if (!isInternetConnected()) {
             tampilkanDialogNoInternet();
         }
@@ -28,14 +27,13 @@ public class MainActivity extends AppCompatActivity {
 
         BottomNavigationView bottomNav = findViewById(R.id.bottom_nav);
 
-        // 2. WAJIB ADA: Agar pas dibuka langsung muncul Wallpaper
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
                     .replace(R.id.fragment_container, new WallpaperFragment())
                     .commit();
         }
 
-        // 3. WAJIB ADA: Logika ganti halaman saat tombol diklik
+        // Logika ganti halaman saat tombol diklik
         bottomNav.setOnItemSelectedListener(item -> {
             Fragment selectedFragment = null;
             int itemId = item.getItemId();
@@ -59,14 +57,14 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // --- FUNGSI TAMBAHAN 1: Cek Status Internet ---
+    // --- FUNGSI Cek Status Internet ---
     private boolean isInternetConnected() {
         ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
         return activeNetwork != null && activeNetwork.isConnected();
     }
 
-    // --- FUNGSI TAMBAHAN 2: Tampilkan Pesan Error ---
+    // --- FUNGSI TAMBAHAN Tampilkan Pesan Error ---
     private void tampilkanDialogNoInternet() {
         new AlertDialog.Builder(this)
                 .setTitle("Tidak Ada Koneksi")

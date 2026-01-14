@@ -30,11 +30,11 @@ public class SettingsActivity extends AppCompatActivity {
         // Pasang Layout
         setContentView(R.layout.activity_settings);
 
-        // 1. TOMBOL BACK
+        // TOMBOL BACK
         ImageView btnBack = findViewById(R.id.btn_back_settings);
         btnBack.setOnClickListener(v -> finish());
 
-        // 2. LOGIKA SWITCH DARK MODE
+        // LOGIKA SWITCH DARK MODE
         switchDarkMode = findViewById(R.id.switch_dark_mode);
         switchDarkMode.setChecked(isDark); // Set posisi switch sesuai simpanan
 
@@ -52,7 +52,7 @@ public class SettingsActivity extends AppCompatActivity {
             editor.apply(); // Simpan permanen
         });
 
-        // 3. LOGIKA HAPUS CACHE
+        // LOGIKA HAPUS CACHE
         TextView btnClearCache = findViewById(R.id.btn_clear_cache);
         btnClearCache.setOnClickListener(v -> {
             Toast.makeText(this, "Membersihkan sampah...", Toast.LENGTH_SHORT).show();
@@ -66,7 +66,7 @@ public class SettingsActivity extends AppCompatActivity {
             }).start();
         });
 
-        // 4. LOGIKA PRIVACY POLICY
+        // LOGIKA PRIVACY POLICY
         TextView btnPrivacy = findViewById(R.id.btn_privacy);
         btnPrivacy.setOnClickListener(v -> {
             new AlertDialog.Builder(this)
@@ -79,7 +79,7 @@ public class SettingsActivity extends AppCompatActivity {
                     .show();
         });
 
-        // 5. TOMBOL MENUJU ABOUT
+        // TOMBOL MENUJU ABOUT
         TextView btnAbout = findViewById(R.id.btn_about_menu);
         btnAbout.setOnClickListener(v -> {
             startActivity(new Intent(SettingsActivity.this, AboutActivity.class));
