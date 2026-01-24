@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.artwallsapp.R;
-import com.example.artwallsapp.SettingsActivity; // <--- UBAH INI (Import Settings)
+import com.example.artwallsapp.SettingsActivity;
 import com.example.artwallsapp.adapters.WallAdapter;
 import com.example.artwallsapp.models.WallpaperModel;
 
@@ -37,7 +37,7 @@ public class IconsFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_icons, container, false);
 
-        // 1. SETUP TOMBOL SEARCH
+        // SETUP TOMBOL SEARCH
         ImageView btnSearch = view.findViewById(R.id.btn_search_icons);
         btnSearch.setOnClickListener(v -> {
             SearchFragment searchFragment = new SearchFragment();
@@ -52,16 +52,15 @@ public class IconsFragment extends Fragment {
             transaction.commit();
         });
 
-        // === 2. SETUP TOMBOL SETTINGS (DIPERBAIKI) ===
+        // === SETUP TOMBOL SETTINGS ===
         ImageView btnSettings = view.findViewById(R.id.btn_settings_icons);
         btnSettings.setOnClickListener(v -> {
-            // Arahkan ke SettingsActivity
             Intent intent = new Intent(getContext(), SettingsActivity.class);
             startActivity(intent);
         });
         // =======================================
 
-        // 3. SETUP FILTER
+        // SETUP FILTER
         TextView btnAll = view.findViewById(R.id.filter_all_icons);
         TextView btnAnime = view.findViewById(R.id.filter_anime);
         TextView btnJapan = view.findViewById(R.id.filter_japan);
@@ -72,7 +71,7 @@ public class IconsFragment extends Fragment {
         btnJapan.setOnClickListener(v -> filterData("Japan"));
         btnMinimalist.setOnClickListener(v -> filterData("Minimalist"));
 
-        // 4. SETUP RECYCLERVIEW
+        // SETUP RECYCLERVIEW
         recyclerView = view.findViewById(R.id.rv_icons);
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 3));
@@ -83,7 +82,7 @@ public class IconsFragment extends Fragment {
         adapter = new WallAdapter(getContext(), displayList, "icon");
         recyclerView.setAdapter(adapter);
 
-        // 5. AMBIL DATA
+        // AMBIL DATA
         databaseReference = FirebaseDatabase.getInstance().getReference("Icons");
         databaseReference.addValueEventListener(new ValueEventListener() {
             @Override

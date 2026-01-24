@@ -80,7 +80,6 @@ public class SearchFragment extends Fragment {
                 for (DataSnapshot data : snapshot.getChildren()) {
                     WallpaperModel model = data.getValue(WallpaperModel.class);
                     if (model != null) {
-                        // PENTING: SIMPAN KEY AGAR BISA SHARE DARI HASIL SEARCH
                         model.setKey(data.getKey());
                         allList.add(model);
                     }
@@ -110,7 +109,7 @@ public class SearchFragment extends Fragment {
                 String title = item.getTitle() != null ? item.getTitle().toLowerCase() : "";
                 String category = item.getCategory() != null ? item.getCategory().toLowerCase() : "";
 
-                // Cek Judul ATAU Kategori cocok
+                // Cek Judul ATAU Kategori
                 if (title.contains(query) || category.contains(query)) {
                     filterList.add(item);
                 }

@@ -11,7 +11,6 @@ public class SplashActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        // --- LOGIKA TEMA (Ditaruh disini agar konsisten sejak awal) ---
         SharedPreferences sharedPreferences = getSharedPreferences("AppSettings", MODE_PRIVATE);
         boolean isDark = sharedPreferences.getBoolean("isDarkMode", false);
 

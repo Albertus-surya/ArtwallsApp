@@ -1,7 +1,7 @@
 package com.example.artwallsapp.models;
 
 import com.google.firebase.database.PropertyName;
-import com.google.gson.annotations.SerializedName; // 1. WAJIB IMPORT INI
+import com.google.gson.annotations.SerializedName;
 import java.io.Serializable;
 
 public class WallpaperModel implements Serializable {

@@ -17,13 +17,13 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat; // PENTING: Untuk ambil warna pintar
+import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.example.artwallsapp.models.WallpaperModel;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder; // PENTING: Dialog agar support Dark Mode
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -147,7 +147,7 @@ public class DetailActivity extends AppCompatActivity {
         if ("icon".equals(type)) {
             btnAction.setText("COMING SOON");
             btnAction.setEnabled(false);
-            btnAction.setAlpha(0.5f); // Setengah transparan
+            btnAction.setAlpha(0.5f);
 
             btnAction.setOnClickListener(v ->
                     Toast.makeText(this, "Fitur ini sedang dikembangkan!", Toast.LENGTH_SHORT).show()
@@ -166,7 +166,6 @@ public class DetailActivity extends AppCompatActivity {
         if (imageUrl == null || imageUrl.isEmpty()) return;
 
         // AMBIL WARNA DARI XML
-        // Hitam saat LightMode, Putih saat DarkMode
         int defaultColor = ContextCompat.getColor(this, R.color.btn_content);
 
         try {
@@ -175,7 +174,6 @@ public class DetailActivity extends AppCompatActivity {
                 btnFav.setColorFilter(Color.RED);
             } else {
                 isFavorite = false;
-                // Gunakan defaultColor, JANGAN Color.WHITE
                 btnFav.setColorFilter(defaultColor);
             }
 

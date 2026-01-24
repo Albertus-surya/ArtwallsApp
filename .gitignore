@@ -1,23 +1,21 @@
+# --- Build ---
 *.iml
 .gradle
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+/.idea/
 .DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+
+# --- Output Files ---
+*.apk
+*.aab
+*.ap_
+
+# --- KEAMANAN ---
 app/google-services.json
 *.jks
 *.keystore
 *.key
-
-# App
-*.apk
-*.aab

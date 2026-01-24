@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.artwallsapp.R;
-import com.example.artwallsapp.SettingsActivity; // <--- UBAH INI (Import Settings)
+import com.example.artwallsapp.SettingsActivity;
 import com.example.artwallsapp.adapters.WallAdapter;
 import com.example.artwallsapp.models.WallpaperModel;
 
@@ -49,11 +49,10 @@ public class WallpaperFragment extends Fragment {
                     .addToBackStack(null).commit();
         });
 
-        // SETTINGS (YANG DIPERBAIKI)
+        // SETTINGS
         ImageView btnSettings = view.findViewById(R.id.btn_settings_wallpaper);
         if (btnSettings != null) {
             btnSettings.setOnClickListener(v -> {
-                // Arahkan ke SettingsActivity, BUKAN AboutActivity
                 Intent intent = new Intent(getContext(), SettingsActivity.class);
                 startActivity(intent);
             });
